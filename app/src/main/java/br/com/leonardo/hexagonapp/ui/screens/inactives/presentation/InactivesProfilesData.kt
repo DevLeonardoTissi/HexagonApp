@@ -1,7 +1,7 @@
 package br.com.leonardo.hexagonapp.ui.screens.inactives.presentation
 
+import br.com.leonardo.appcore.domain.model.PersonalProfile
 import br.com.leonardo.appcore.presentation.data.data.HexagonData
-import br.com.leonardo.localData.model.PersonalProfile
 
 /** Data holder for [InactivesProfilesState]. */
 class InactivesProfilesData(

@@ -19,7 +19,7 @@
 This project represents major milestones in my software development maturity:
 
 - **Mastery of Modern Native Stack**: Transitioned from traditional View-based XML & Fragments to **100% Jetpack Compose**, **Navigation 3** with **Kotlinx Serialization**, and reactive state management powered by **Coroutines & Flow**.
-- **Modular & Scalable Design**: Organized into 7 Gradle subprojects (`:app`, `:appCore:data`, `:appCore:domain`, `:appCore:di`, `:appCore:presentation`, `:localData`), guaranteeing separation of concerns, high code reuse, and fast incremental builds.
+- **Modular & Scalable Design**: Organized into 6 Gradle subprojects (`:app`, `:appCore`, `:appCore:data`, `:appCore:domain`, `:appCore:di`, `:appCore:presentation`), guaranteeing separation of concerns, high code reuse, and fast incremental builds.
 - **Pragmatic Application of S.O.L.I.D.**: Driven by strict decoupling, Dependency Inversion via Koin, and Single Responsibility across UI components and domain logic.
 - **Quality & Automated Testing Culture**: Integrated static analysis with **Detekt** and **Ktlint**, alongside unit testing (**JUnit4 + MockK**) and Compose UI instrumentation tests (**Compose Test Rule**).
 
@@ -32,12 +32,11 @@ The project is structured into strongly decoupled Gradle subprojects:
 ```
 HexagonApp/
  ├── 📱 app/                      # Application Layer (Features, UI & Entry Point)
- ├── 🧩 appCore/                  # Core Infrastructure & Shared Framework
- │    ├── 🌐 data/               # Network, Retrofit, Interceptors, Broadcast Receivers, System Monitors
- │    ├── 🎯 domain/             # Use Cases, Contracts, Interfaces & Pure Domain Logic
- │    ├── 💉 di/                 # Centralized Koin DI Modules & Extensions
- │    └── 🎨 presentation/       # Base UI Components, Navigation 3, Themes & Base ViewModels
- └── 💾 localData/                # Local Persistence Layer (Room Database, DAOs & Sources)
+ └── 🧩 appCore/                  # Core Infrastructure & Shared Framework
+      ├── 🌐 data/               # Network, Room DB, Local Persistence, Interceptors, System Monitors
+      ├── 🎯 domain/             # Use Cases, Contracts, Interfaces & Pure Domain Logic
+      ├── 💉 di/                 # Centralized Koin DI Modules & Extensions
+      └── 🎨 presentation/       # Base UI Components, Navigation 3, Themes & Base ViewModels
 ```
 
 ### 🔍 Subproject Breakdown
@@ -51,9 +50,10 @@ HexagonApp/
   - `main`: Root container orchestrating Dark Theme, connectivity status, battery levels, and navigation.
 
 #### `🧩 :appCore` (Core Infrastructure Framework)
-- **`:appCore:domain`**: Pure Use Case abstractions and contracts (e.g., `BatteryMonitorUseCase`, `NotificationUseCase`, `CheckNotificationPermissionUseCase`).
+- **`:appCore:domain`**: Pure Domain models (`PersonalProfile`, `Settings`), Use Case abstractions and contracts.
 - **`:appCore:data`**:
-  - **Resilient Network**: `HexagonRetrofit` client with `RemoteSource` helper, custom interceptors (`LoggingInterceptor`, `ErrorInterceptor`, `NetworkStatusInterceptor`), and typed HTTP exception mapping (`NotFoundException`, `ForbiddenException`, `ServerException`).
+  - **Local Persistence (Room + KSP)**: `AppDatabase` Room database, DAOs, `PersonalProfileEntity`, `SettingsEntity`, Local DataSources and Repository implementations.
+  - **Resilient Network**: `HexagonRetrofit` client with `RemoteSource` helper, custom interceptors (`LoggingInterceptor`, `ErrorInterceptor`, `NetworkStatusInterceptor`), and typed HTTP exception mapping.
   - **System Monitors**: Real-time battery status receiver (`BatteryMonitorUseCase`) and connectivity callbacks via `NetworkMonitor`.
   - **Notifications**: Dynamic notification channel initialization for Android 8.0+.
 - **`:appCore:presentation`**:
@@ -61,10 +61,6 @@ HexagonApp/
   - **Navigation 3**: Decoupled route and backstack handling via `HexagonScreenInnerNavigator`.
   - **Section Componentization**: UI breakdown into 4 clear roles (`HexagonSection`, `HexagonSectionView`, `HexagonSectionMapper`, `HexagonSectionRender`).
 - **`:appCore:di`**: Centralized Koin DI registrations.
-
-#### `💾 :localData` (Room Local Persistence)
-- **Database**: `AppDatabase` setup powered by **Room + KSP**.
-- **Entities & DAOs**: `PersonalProfile` and `Settings` tables, wrapped by Local DataSources and Repositories.
 
 ---
 

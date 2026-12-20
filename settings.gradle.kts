@@ -27,7 +27,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "HexagonApp"
 include(":app")
-include(":localData")
 include(":appCore")
 include(":appCore:data")
 include(":appCore:domain")

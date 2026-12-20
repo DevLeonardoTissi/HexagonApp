@@ -1,8 +1,8 @@
 package br.com.leonardo.hexagonapp.ui.screens.form.presentation
 
+import br.com.leonardo.appcore.domain.model.PersonalProfile
 import br.com.leonardo.appcore.presentation.data.data.HexagonData
 import br.com.leonardo.appcore.presentation.utils.extensions.toBrazilianDateFormat
-import br.com.leonardo.localData.model.PersonalProfile
 
 /** Data holder for [PersonalProfileFormState]. */
 @Suppress("detekt.TooManyFunctions")

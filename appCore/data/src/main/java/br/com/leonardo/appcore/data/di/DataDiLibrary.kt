@@ -1,5 +1,6 @@
 package br.com.leonardo.appcore.data.di
 
+import br.com.leonardo.appcore.data.local.di.LocalDataDI
 import br.com.leonardo.appcore.data.network.di.NetworkDI
 import br.com.leonardo.appcore.data.notification.di.NotificationDI
 import br.com.leonardo.appcore.data.permission.di.PermissionDI
@@ -10,13 +11,14 @@ import org.koin.dsl.module
 
 /**
  * Dependency Injection Library for the Data Layer.
- * Aggregates network, notification, permission, and infrastructure use case Koin modules.
+ * Aggregates network, notification, permission, local storage, and infrastructure use case Koin modules.
  */
 class DataDiLibrary : HexagonLibrary {
     private val networkModules = NetworkDI()
     private val notificationModules = NotificationDI()
     private val permissionModules = PermissionDI()
     private val useCaseModules = UseCaseDI()
+    private val localDataModules = LocalDataDI()
 
     /**
      * Returns the unified Koin module for the data layer.
@@ -30,6 +32,7 @@ class DataDiLibrary : HexagonLibrary {
                 notificationModules.getModules(),
                 permissionModules.getModules(),
                 useCaseModules.getModules(),
+                localDataModules.getModules(),
             )
         }
 }

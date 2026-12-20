@@ -40,11 +40,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
+import br.com.leonardo.appcore.domain.model.PersonalProfile
 import br.com.leonardo.appcore.presentation.utils.extensions.toDateFormat
 import br.com.leonardo.hexagonapp.R
 import br.com.leonardo.hexagonapp.ui.theme.customRed
 import br.com.leonardo.hexagonapp.ui.theme.customYellow
-import br.com.leonardo.localData.model.PersonalProfile
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 

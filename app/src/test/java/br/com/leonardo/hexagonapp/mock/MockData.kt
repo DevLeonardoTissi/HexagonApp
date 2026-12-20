@@ -1,6 +1,6 @@
 package br.com.leonardo.hexagonapp.mock
 
-import br.com.leonardo.localData.model.PersonalProfile
+import br.com.leonardo.appcore.domain.model.PersonalProfile
 
 object MockData {
     val mockActivesProfiles =

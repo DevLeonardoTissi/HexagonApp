@@ -1,7 +1,7 @@
 package br.com.leonardo.hexagonapp.ui.screens.actives.presentation
 
+import br.com.leonardo.appcore.domain.model.PersonalProfile
 import br.com.leonardo.appcore.presentation.action.HexagonAction
-import br.com.leonardo.localData.model.PersonalProfile
 
 /** Actions emitted from Active Profiles screen UI. */
 sealed class ActivesProfilesActions : HexagonAction() {

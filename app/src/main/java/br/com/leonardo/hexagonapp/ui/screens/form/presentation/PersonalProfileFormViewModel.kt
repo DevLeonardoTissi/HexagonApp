@@ -1,10 +1,10 @@
 package br.com.leonardo.hexagonapp.ui.screens.form.presentation
 
+import br.com.leonardo.appcore.domain.usecase.GetProfileByIdUseCase
+import br.com.leonardo.appcore.domain.usecase.InsertProfileUseCase
 import br.com.leonardo.appcore.presentation.action.HexagonAction
 import br.com.leonardo.appcore.presentation.action.HexagonNavigationAction
 import br.com.leonardo.appcore.presentation.viewmodel.HexagonViewModel
-import br.com.leonardo.localData.usecase.GetProfileByIdUseCase
-import br.com.leonardo.localData.usecase.InsertProfileUseCase
 
 /**
  * ViewModel managing form input validation, state, and persistence for personal profiles.

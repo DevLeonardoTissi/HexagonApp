@@ -48,7 +48,6 @@ dependencies {
     // Core Modules
     // implementation "br.com.leonardo.hexagon:appCore:${appCoreLibs.versions.appCoreVersion.get()}"
     implementation project(":appCore")
-    implementation project(":localData")
 
     // Core AndroidX & Material
     implementation appCoreLibs.androidx.core.ktx

@@ -2,15 +2,15 @@ package br.com.leonardo.hexagonapp.ui.screens.main.presentation
 
 import androidx.lifecycle.viewModelScope
 import br.com.leonardo.appcore.data.network.utils.networkMonitor.NetworkMonitor
+import br.com.leonardo.appcore.domain.model.Settings
 import br.com.leonardo.appcore.domain.usecase.BatteryMonitorUseCase
 import br.com.leonardo.appcore.domain.usecase.CheckNotificationPermissionUseCase
 import br.com.leonardo.appcore.domain.usecase.NotificationUseCase
+import br.com.leonardo.appcore.domain.usecase.SearchSettingsUseCase
+import br.com.leonardo.appcore.domain.usecase.UpdateSettingsUseCase
 import br.com.leonardo.appcore.presentation.action.HexagonAction
 import br.com.leonardo.appcore.presentation.viewmodel.HexagonViewModel
 import br.com.leonardo.hexagonapp.R
-import br.com.leonardo.localData.model.Settings
-import br.com.leonardo.localData.usecase.SearchSettingsUseCase
-import br.com.leonardo.localData.usecase.UpdateSettingsUseCase
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 

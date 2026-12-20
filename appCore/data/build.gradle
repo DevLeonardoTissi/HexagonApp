@@ -1,6 +1,8 @@
 apply from: rootProject.file("appCore/gradleConfig/core-submodule.gradle")
 apply from: rootProject.file("appCore/gradleConfig/core-publish.gradle")
 
+apply plugin: appCoreLibs.plugins.ksp.get().pluginId
+
 android {
     namespace 'br.com.leonardo.appcore.data'
 
@@ -39,4 +41,17 @@ dependencies {
     // Coil
     implementation appCoreLibs.coil3.coil.compose
     implementation appCoreLibs.coil.network.okhttp
+
+    // Room database
+    implementation appCoreLibs.androidx.room.runtime
+    ksp appCoreLibs.androidx.room.compiler
+    implementation appCoreLibs.androidx.room.ktx
+
+    // Testing & Koin tests
+    testImplementation appCoreLibs.koin.test
+    testImplementation appCoreLibs.koin.test.junit4
+    testImplementation appCoreLibs.kotlinx.coroutines.test
+    androidTestImplementation appCoreLibs.koin.test
+    androidTestImplementation appCoreLibs.koin.test.junit4
+    androidTestImplementation appCoreLibs.kotlinx.coroutines.test
 }

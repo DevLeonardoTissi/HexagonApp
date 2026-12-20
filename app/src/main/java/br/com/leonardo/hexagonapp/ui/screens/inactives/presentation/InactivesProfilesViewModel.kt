@@ -1,14 +1,14 @@
 package br.com.leonardo.hexagonapp.ui.screens.inactives.presentation
 
 import androidx.lifecycle.viewModelScope
+import br.com.leonardo.appcore.domain.model.PersonalProfile
+import br.com.leonardo.appcore.domain.usecase.DeleteProfileUseCase
+import br.com.leonardo.appcore.domain.usecase.GetInactivesProfilesUseCase
+import br.com.leonardo.appcore.domain.usecase.UpdateProfileUseCase
 import br.com.leonardo.appcore.presentation.action.HexagonAction
 import br.com.leonardo.appcore.presentation.action.HexagonNavigationAction
 import br.com.leonardo.appcore.presentation.viewmodel.HexagonViewModel
 import br.com.leonardo.hexagonapp.ui.screens.form.presentation.navigation.route.FormRoute
-import br.com.leonardo.localData.model.PersonalProfile
-import br.com.leonardo.localData.usecase.DeleteProfileUseCase
-import br.com.leonardo.localData.usecase.GetInactivesProfilesUseCase
-import br.com.leonardo.localData.usecase.UpdateProfileUseCase
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
