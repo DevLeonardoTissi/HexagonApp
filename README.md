@@ -1,163 +1,155 @@
-# 🔷 HexagonApp — Android Engineering & Developer Evolution
+# 🔷 HexagonApp — Advanced Android Engineering & Multi-Module Architecture
 
-> 🌐 **Language / Idioma:** [ 🇬🇧 English ] | [ 🇧🇷 [Português](#-hexagonapp--trajetória--engenharia-android-1) ]
+> 🌐 **Language / Idioma:** [ 🇬🇧 English ] | [ 🇧🇷 [Português](#-hexagonapp--engenharia-android-avançada--arquitetura-multi-módulo) ]
 
-> 🚀 **A hands-on project focused on my continuous evolution as a Senior-minded Android Developer.**
+> 🚀 **A showcase Android project demonstrating senior-level architecture, multi-module scalability, and modern native Android engineering.**
 
-**HexagonApp** is a showcase laboratory and technical showcase project built 100% in **Kotlin**, designed to apply and solidify state-of-the-art **Android Software Engineering** practices: **Clean Architecture**, **Multi-Module Gradle Architecture**, **Koin Dependency Injection**, **Declarative UI with Jetpack Compose**, and a custom **Hexagon MVI (Unidirectional Data Flow)** presentation pattern.
-
----
-
-## 📌 Project Status & Continuous Improvement
-
-> 🛠️ **Under Active Development:** This repository reflects my daily journey of technical growth and architectural refinement. New features, code refactorings, performance optimizations, and test suite expansions are continuously applied to align the codebase with high-standard production requirements.
+**HexagonApp** is a production-grade laboratory and technical showcase project built **100% in Kotlin**. It demonstrates modern **Android Software Engineering** practices: **Clean Architecture**, a **7-Module Gradle Subproject Setup**, **Koin Dependency Injection with Scope Management**, **Declarative UI with Jetpack Compose & Material 3**, **Jetpack Navigation 3**, and a custom **Hexagon MVI (Unidirectional Data Flow)** presentation pattern paired with a **Modular Section Architecture**.
 
 ---
 
-## 🌟 Engineering Vision & Technical Evolution
+## 📌 Project Status & Continuous Evolution
 
-This project represents major milestones in my software development maturity:
-
-- **Mastery of Modern Native Stack**: Transitioned from traditional View-based XML & Fragments to **100% Jetpack Compose**, **Navigation 3** with **Kotlinx Serialization**, and reactive state management powered by **Coroutines & Flow**.
-- **Modular & Scalable Design**: Organized into 6 Gradle subprojects (`:app`, `:appCore`, `:appCore:data`, `:appCore:domain`, `:appCore:di`, `:appCore:presentation`), guaranteeing separation of concerns, high code reuse, and fast incremental builds.
-- **Pragmatic Application of S.O.L.I.D.**: Driven by strict decoupling, Dependency Inversion via Koin, and Single Responsibility across UI components and domain logic.
-- **Quality & Automated Testing Culture**: Integrated static analysis with **Detekt** and **Ktlint**, alongside unit testing (**JUnit4 + MockK**) and Compose UI instrumentation tests (**Compose Test Rule**).
+> 🛠️ **Under Active Development:** This repository reflects daily architectural refinements and high-standard engineering. Features, network resilience, local persistence, background receivers, and unit/instrumentation tests are continuously evolved.
 
 ---
 
-## 🏗️ Project Modular Architecture
+## 🌟 Architectural & Engineering Highlights
 
-The project is structured into strongly decoupled Gradle subprojects:
+- **100% Modern Native Stack**: Built entirely with **Jetpack Compose**, **Material 3 Design System**, **Navigation 3** (with `kotlinx.serialization` type-safe routes), and reactive flows powered by **Kotlin Coroutines & Flow**.
+- **7-Module Multi-Module Architecture**: Strict separation of concerns across 7 Gradle subprojects (`:app`, `:appCore`, `:appCore:data`, `:appCore:domain`, `:appCore:di`, `:appCore:presentation`, `:appCore:platform`) maximizing build caching, isolation, and reusability.
+- **Custom Hexagon MVI Architecture**: Dual-stream ViewModel state management separating **Business Data State** (`HexagonData`) from **Visual Render State** (`HexagonUIData`), orchestrated by immutable `HexagonAction` events.
+- **Modular Section Componentization**: Screens decomposed into 4 decoupled roles: `HexagonSection`, `HexagonSectionView`, `HexagonSectionMapper`, and `HexagonSectionRender`.
+- **Resilient Network & Data Layers**: Custom `HexagonRetrofit` HTTP client with `RemoteSource` response parsing, typed network exceptions (`NotFoundException`, `ServerException`, etc.), custom OkHttp interceptors, and **Room 2.8.5** SQLite persistence driven by **KSP 2.3.6**.
+- **Hardware & OS Platform Integrations**: Native battery status monitoring via broadcast receivers, dynamic system notification channels, active network connectivity listeners, and Android 13+ runtime permissions (`POST_NOTIFICATIONS`).
+- **Automated Quality Enforcers**: Enforced static code quality using **Detekt** and **Ktlint**, backed by **JUnit4 + MockK** unit testing and **Compose Test Rule** instrumentation tests.
+
+---
+
+## 🏗️ Multi-Module Project Architecture
+
+The codebase is split into 7 decoupled Gradle modules:
 
 ```
 HexagonApp/
- ├── 📱 app/                      # Application Layer (Features, UI & Entry Point)
- └── 🧩 appCore/                  # Core Infrastructure & Shared Framework
-      ├── 🌐 data/               # Network, Room DB, Local Persistence, Interceptors, System Monitors
-      ├── 🎯 domain/             # Use Cases, Contracts, Interfaces & Pure Domain Logic
-      ├── 💉 di/                 # Centralized Koin DI Modules & Extensions
-      └── 🎨 presentation/       # Base UI Components, Navigation 3, Themes & Base ViewModels
+ ├── 📱 app/                      # Application Entry Point & Feature Modules
+ └── 🧩 appCore/                  # Shared Framework & Infrastructure Core
+      ├── 🌐 data/               # Room DB, Retrofit Client, Interceptors, Network Monitors & Data Sources
+      ├── 🎯 domain/             # Pure Domain Models, Repository Contracts & UseCases
+      ├── 💉 di/                 # Dynamic Koin DI Scopes & Module Resolution
+      ├── 🎨 presentation/       # Hexagon MVI ViewModel Base, Section Architecture, Theme & Navigation 3
+      └── ⚡ platform/           # Android System Integrations (Battery Receiver, Notifications, Permissions)
 ```
 
-### 🔍 Subproject Breakdown
+### 🔍 Deep Dive into Subproject Responsibilities
 
-#### `📱 :app` (Features & Application)
-- **Modularized Feature Presentation**:
-  - `actives`: Reactive listing and removal of active user profiles.
-  - `inactives`: Management of inactive profiles.
-  - `form`: Comprehensive profile creation/edition form featuring profile photo picking, dynamic CPF/Date validations, DatePicker, and confirmation dialogs.
-  - `devProfile`: Remote integration with GitHub REST API to search, inspect, and share developer profile info and repositories.
-  - `main`: Root container orchestrating Dark Theme, connectivity status, battery levels, and navigation.
+#### `📱 :app` (Application & Feature Layer)
+- **Features**:
+  - `actives`: Reactive listing, filtering, and deletion of active profiles.
+  - `inactives`: Management and restoration of inactive profiles.
+  - `form`: Complete profile creation/editing form with photo picker, DatePicker, CPF formatting & validation, and confirmation dialogs.
+  - `devProfile`: Remote GitHub REST API integration for searching developers and listing repositories with custom shimmers, error views, and bottom sheets.
+  - `main`: Root container orchestrating global Dark Theme state, connection banners, battery indicators, and dynamic bottom bar navigation.
+- **Entry Point**: [HexagonAppApplication.kt](app/src/main/java/br/com/leonardo/hexagonapp/HexagonAppApplication.kt) and [MainActivity.kt](app/src/main/java/br/com/leonardo/hexagonapp/ui/screens/main/presentation/MainActivity.kt).
 
-#### `🧩 :appCore` (Core Infrastructure Framework)
-- **`:appCore:domain`**: Pure Domain models (`PersonalProfile`, `Settings`), Use Case abstractions and contracts.
-- **`:appCore:data`**:
-  - **Local Persistence (Room + KSP)**: `AppDatabase` Room database, DAOs, `PersonalProfileEntity`, `SettingsEntity`, Local DataSources and Repository implementations.
-  - **Resilient Network**: `HexagonRetrofit` client with `RemoteSource` helper, custom interceptors (`LoggingInterceptor`, `ErrorInterceptor`, `NetworkStatusInterceptor`), and typed HTTP exception mapping.
-  - **System Monitors**: Real-time battery status receiver (`BatteryMonitorUseCase`) and connectivity callbacks via `NetworkMonitor`.
-  - **Notifications**: Dynamic notification channel initialization for Android 8.0+.
-- **`:appCore:presentation`**:
-  - **Base Infrastructure**: ViewModel state containers (`HexagonViewModel`, `HexagonData`, `HexagonUIData`, `HexagonState`, `HexagonUIState`).
-  - **Navigation 3**: Decoupled route and backstack handling via `HexagonScreenInnerNavigator`.
-  - **Section Componentization**: UI breakdown into 4 clear roles (`HexagonSection`, `HexagonSectionView`, `HexagonSectionMapper`, `HexagonSectionRender`).
-- **`:appCore:di`**: Centralized Koin DI registrations.
+#### `🎯 :appCore:domain` (Domain Layer)
+- **Pure Entities**: `PersonalProfile`, `Settings`.
+- **Contracts**: `PersonalProfileRepository`, `SettingsRepository`, `AndroidNotificationsPermissionChecker`.
+- **Use Cases**: `GetActivesProfilesUseCase`, `InsertProfileUseCase`, `BatteryMonitorUseCase`, `NotificationUseCase`, `CheckNotificationPermissionUseCase`, `DeleteProfileUseCase`, `UpdateProfileUseCase`, `SearchSettingsUseCase`, `UpdateSettingsUseCase`.
+
+#### `🌐 :appCore:data` (Data Layer)
+- **Local Database (Room + KSP)**: `AppDatabase`, DAOs (`PersonalProfileDao`, `SettingsDAO`), Room entities (`PersonalProfileEntity`, `SettingsEntity`), `PersonalProfileLocalSource`, `SettingsLocalSource`, and Repository implementations.
+- **Remote Networking**: `HexagonRetrofit`, `RemoteSource` wrapper, custom OkHttp interceptors (`LoggingInterceptor`, `ErrorInterceptor`, `NetworkStatusInterceptor`), and typed network exceptions.
+- **Network Monitoring**: Real-time connectivity status tracking via `NetworkMonitor` and `ConnectivityManager`.
+
+#### `💉 :appCore:di` (Dependency Injection Framework)
+- Abstract Koin module contract (`HexagonLibrary`) and dynamic DI lifecycle functions (`loadLibrary`, `unloadLibrary`) for screen-level module loading.
+
+#### `🎨 :appCore:presentation` (Presentation Infrastructure & UI Base)
+- **Hexagon MVI Base**: `HexagonViewModel`, `HexagonData`, `HexagonState`, `HexagonUIData`, `HexagonUIState`, `HexagonAction`.
+- **Section Architecture**: Framework components (`HexagonSection`, `HexagonSectionView`, `HexagonSectionMapper`, `HexagonSectionRender`) for modular screen construction.
+- **Navigation 3 Engine**: `HexagonScreenInnerNavigator`, `ScreenNavigator`, `HexagonAppNavHost`, and serialized routes.
+- **Theme & Scaffolds**: Material 3 theme (`HexagonAppTheme`), splash screen setup, base content layouts, and generic composable scaffolding.
+
+#### `⚡ :appCore:platform` (Platform & OS Integration Layer)
+- **Battery**: `BatteryStatusBroadcastReceiver`, `BatteryMonitorUseCaseImpl`.
+- **Notifications**: `CreateNotificationChannel`, `NotificationUseCaseImpl`.
+- **Permissions**: `AndroidNotificationsPermissionCheckerImpl`, `CheckNotificationPermissionUseCaseImpl`.
 
 ---
 
-## 🏛️ Presentation Architecture Pattern (Hexagon MVI)
+## 🏛️ Presentation Architecture (Hexagon MVI & Section Pattern)
 
-The presentation flow enforces **Unidirectional Data Flow (UDF)**:
+The presentation layer enforces a strict **Unidirectional Data Flow (UDF)**:
 
 ```mermaid
 graph TD
-    UI[Compose UI / Screen] -->|emits HexagonAction| VM[HexagonViewModel]
-    VM -->|Business Rules| DataState[HexagonData / HexagonState]
-    VM -->|UI Render States| UIDataState[HexagonUIData / HexagonUIState]
-    DataState -->|StateFlow| UI
-    UIDataState -->|StateFlow| UI
+    UserAction[User Event / UI Action] -->|emits HexagonAction| VM[HexagonViewModel]
+    VM -->|Business Processing| DataState[HexagonData / HexagonState]
+    VM -->|Render State Logic| UIDataState[HexagonUIData / HexagonUIState]
+    DataState -->|StateFlow / collectAsStateWithLifecycle| Screen[HexagonScreen]
+    UIDataState -->|StateFlow / collectAsStateWithLifecycle| Screen
+    Screen -->|SectionMapper| Render[Section Render DTO]
+    Render -->|Passes to| View[HexagonSectionView]
 ```
 
-1. **`HexagonAction`**: Strongly typed, immutable user intent events.
-2. **`HexagonViewModel`**: Handles user actions and manages concurrent updates across two dedicated state flows:
-   - **`HexagonData`**: Business data state.
-   - **`HexagonUIData`**: Visual render state (Loading, Shimmers, Dialogs, Errors, Dark Mode).
-3. **Modular Sections**: Screens are decomposed into isolated UI sections (e.g., `UserSection`, `RepositoriesSection`, `FormSection`), maximizing testability and readability.
+### 🧩 The 4 Pillars of Section Architecture
+
+Screens are subdivided into independent **Sections** to prevent monolithic Composable files:
+
+1. **`HexagonSection`**: Structural orchestrator matching state and UI state.
+2. **`HexagonSectionView`**: Pure UI Composable receiving immutable render DTOs and emitting actions.
+3. **`HexagonSectionMapper`**: Pure mapping logic converting state models into display render objects.
+4. **`HexagonSectionRender`**: Typed data transport object (DTO) containing rendered properties.
 
 ---
 
-## 🛠️ Android Concepts & Technical Competencies
+## 🛠️ Tech Stack & Version Catalog
 
-- **Declarative UI**: **Jetpack Compose** with Material Design 3 and Adaptive Layout primitives (`androidx.compose.material3.adaptive`).
-- **Typed Navigation**: **Jetpack Navigation 3** integrated with `kotlinx.serialization` for compile-time safe routes.
-- **Reactive Programming**: **Kotlin Coroutines & Flow** (`StateFlow`, `collectAsStateWithLifecycle`) for lifecycle-aware data consumption.
-- **Dependency Injection**: **Koin** with Activity/Screen scoped lifecycles (`KoinScopeComponent`).
-- **Data Persistence**: Asynchronous **Room Database** powered by **KSP** annotation processing.
-- **REST APIs & Error Resilience**: **Retrofit 2 + OkHttp 3**, Gson serialization, custom request/response interceptors, and typed HTTP exceptions.
-- **Hardware & OS Integration**:
-  - **Broadcast Receivers**: Real-time battery status monitoring (`ACTION_BATTERY_LOW`, `ACTION_BATTERY_OKAY`).
-  - **Network Capabilities**: Active internet connectivity monitoring via `ConnectivityManager`.
-  - **System Notifications**: Notification channels and alert dispatching.
-  - **Runtime Permissions**: Android 13+ runtime notification permission request (`POST_NOTIFICATIONS`).
-  - **Splash Screen API**: Native `core-splashscreen` integration.
+All versions are managed centrally via [`appcoreLibs.versions.toml`](appCore/gradle/appcoreLibs.versions.toml):
 
----
-
-## 📚 Tech Stack & Open-Source Libraries
-
-| Category | Technology / Library | Version | Project Purpose |
+| Category | Technology / Library | Version | Description |
 | :--- | :--- | :--- | :--- |
-| **Language / Core** | `Kotlin` | `2.4.21` | Modern native Android development |
-| **Build System** | `AGP` / `Gradle` | `9.4.1` | Multi-module build management |
-| **UI Framework** | `Jetpack Compose BOM` | `2026.09.00` | Declarative UI rendering |
-| **Design System** | `Material Design 3` | `1.4.0` | Material 3 components |
-| **Adaptive Layout**| `androidx.compose.material3.adaptive` | `1.3.0` | Multi-window and foldable device support |
-| **Navigation** | `Jetpack Navigation 3` | `1.2.0` | Type-safe screen navigation |
-| **DI** | `Koin` | `4.2.2` | Application-wide Dependency Injection |
-| **Local DB** | `Room` | `2.8.5` | SQLite object mapping |
-| **Annotation Engine**| `KSP` | `2.3.6` | Kotlin Symbol Processing for Room & Koin |
-| **HTTP Client** | `Retrofit` / `OkHttp` | `3.0.0` / `5.5.1` | REST API communication and network interceptors |
-| **Image Loading** | `Coil 3` | `3.6.3` | Async image rendering in Compose |
-| **Animations** | `Lottie Compose` | `6.7.1` | Vector animations in Compose |
-| **Utilities** | `ZXing` | `3.5.4` | QR Code generation |
-| **Testing** | `JUnit4`, `MockK`, `Koin Test` | Recent | Unit & Integration testing for ViewModel & Repositories |
-| **Code Quality** | `KtLint` / `Detekt` | `14.2.0` / `2.0.0` | Code formatting & static analysis rules |
+| **Language** | `Kotlin` | `2.4.21` | Modern native Kotlin programming |
+| **Build System** | `AGP` / `Gradle` | `9.4.1` | Android Gradle Plugin multi-module build |
+| **UI Framework** | `Jetpack Compose BOM` | `2026.09.00` | Declarative UI toolkit |
+| **Design System** | `Material Design 3` | `1.4.0` | Material 3 components & styling |
+| **Adaptive UI** | `androidx.compose.material3.adaptive` | `1.3.0` | Support for foldables and multi-window |
+| **Navigation** | `Jetpack Navigation 3` | `1.2.2` | Type-safe screen navigation (`kotlinx.serialization`) |
+| **Dependency Injection** | `Koin` | `4.2.2` | Scoped dependency injection |
+| **Local Database** | `Room` | `2.8.5` | SQLite object mapping with KSP |
+| **Annotation Processing** | `KSP` | `2.3.6` | Kotlin Symbol Processing engine |
+| **HTTP Client** | `Retrofit` / `OkHttp` | `3.0.0` / `5.5.1` | REST networking & interceptors |
+| **Image Loading** | `Coil 3` | `3.6.3` | Async Compose image rendering |
+| **Animations** | `Lottie Compose` | `6.7.1` | Vector animations |
+| **Code Quality** | `KtLint` / `Detekt` | `15.0.1` / `2.0.0-alpha.6` | Static analysis & code formatting |
+| **Testing** | `JUnit4` / `MockK` | `4.13.2` / `1.14.13` | Unit testing & mock framework |
 
 ---
 
-## 🧪 Code Quality & Automated Testing
+## 🧪 Testing & Code Quality
 
-- **Unit Tests (`app/src/test`)**: Test coverage for Repositories, Remote Sources, Mappers, and Use Cases using `MockK` and `CoroutinesTest`.
-- **UI Instrumentation Tests (`app/src/androidTest`)**: Compose UI and navigation tests using Compose Test Rule ([FormScreenTest.kt](app/src/androidTest/java/br/com/leonardo/hexagonapp/ui/FormScreenTest.kt) and [NavigationTest.kt](app/src/androidTest/java/br/com/leonardo/hexagonapp/ui/NavigationTest.kt)).
-- **Static Analysis**: Enforced code consistency via **Detekt** and **Ktlint**.
-
----
-
-## 📈 Roadmap & Continuous Architectural Refinement
-
-As part of my continuous self-evaluation as an engineer, the following refactoring milestones are planned:
-
-1. 🎯 **`:localData` Refinement**: Fully isolate Room entities (`@Entity`) from domain models by creating strict `Entity` ↔ `DomainModel` mappers.
-2. 🎯 **Use Case Decoupling**: Consolidate all pure Use Cases strictly inside the domain layer (`:appCore:domain`), keeping Clean Architecture boundaries spotless.
-3. 🎯 **MVI State Consolidation**: Evolve ViewModel state containers towards unified immutable state representations using Sealed Interfaces.
-4. 🎯 **Test Coverage Expansion**: Increase automated unit testing coverage across all ViewModels and business flows.
+- **Unit Tests (`app/src/test` & module tests)**: Tests covering Remote Sources, Data Mappers, Repositories, and ViewModels.
+- **Instrumentation Tests (`app/src/androidTest`)**: UI integration tests covering forms and navigation ([FormScreenTest.kt](app/src/androidTest/java/br/com/leonardo/hexagonapp/ui/FormScreenTest.kt), [NavigationTest.kt](app/src/androidTest/java/br/com/leonardo/hexagonapp/ui/NavigationTest.kt)).
+- **Static Analysis Rules**: Built-in Gradle task hooks running **Detekt** and **KtLint**.
 
 ---
 
-## 🚀 How to Run the Project
+## 🚀 Building & Running
 
 ### Prerequisites
 - **Android Studio** Ladybug (2024.2.1) or higher.
-- **JDK**: Java 17 or Java 21 configured in IDE.
+- **JDK**: Java 17 or Java 21.
 - **Android SDK**: `compileSdk = 37`, `minSdk = 28`, `targetSdk = 35`.
 
-### Setup
-1. Clone this repository:
+### Quick Start
+1. Clone the repository:
    ```bash
    git clone https://github.com/seu-usuario/HexagonApp.git
    ```
 2. Open the project in **Android Studio**.
-3. Allow **Gradle Sync** to finish indexing dependencies.
-4. Select the `:app` module and run it on an emulator or physical device running Android 9.0 (API 28) or higher.
+3. Let **Gradle Sync** complete.
+4. Select the `:app` configuration and run on an Android device or emulator (API 28+).
 
 ---
 
@@ -165,154 +157,140 @@ As part of my continuous self-evaluation as an engineer, the following refactori
 
 ---
 
-# 🇧🇷 HexagonApp — Trajetória & Engenharia Android
+# 🇧🇷 HexagonApp — Engenharia Android Avançada & Arquitetura Multi-Módulo
 
-> 🌐 **Language / Idioma:** [ 🇬🇧 [English](#-hexagonapp--android-engineering--developer-evolution) ] | [ 🇧🇷 Português ]
+> 🌐 **Language / Idioma:** [ 🇬🇧 [English](#-hexagonapp--advanced-android-engineering--multi-module-architecture) ] | [ 🇧🇷 Português ]
 
-> 🚀 **Um projeto prático focado na minha evolução contínua como Desenvolvedor Android.**
+> 🚀 **Um projeto vitrine Android demonstrando arquitetura de nível sênior, escalabilidade multi-módulo e engenharia Android nativa moderna.**
 
-O **HexagonApp** é um projeto laboratório e vitrine técnica desenvolvido 100% em **Kotlin**, projetado para aplicar e consolidar os conceitos mais modernos de **Engenharia de Software Android**: **Clean Architecture**, **Modularização Multi-Módulo Gradle**, **Injeção de Dependências com Koin**, **UI Declarativa com Jetpack Compose** e o padrão de arquitetura proprietário **Hexagon MVI** (Unidirectional Data Flow).
-
----
-
-## 📌 Status do Projeto & Melhoria Contínua
-
-> 🛠️ **Em Constante Evolução:** Este repositório reflete minha jornada de aprendizado e aprimoramento técnico diário. Novas funcionalidades, refatorações de código, otimizações de performance e expansão de testes são aplicadas continuamente para alinhar o app aos padrões de nível sênior do mercado.
+O **HexagonApp** é um projeto laboratório e vitrine técnica de nível de produção desenvolvido **100% em Kotlin**. Ele exemplifica as melhores práticas de **Engenharia de Software Android**: **Clean Architecture**, uma **Estrutura de 7 Módulos Gradle**, **Injeção de Dependências com Koin e Gestão de Escopos**, **UI Declarativa com Jetpack Compose & Material 3**, **Jetpack Navigation 3** e o padrão proprietário **Hexagon MVI** (Unidirectional Data Flow) aliado à **Arquitetura de Seções Modulares**.
 
 ---
 
-## 🌟 Visão de Engenharia & Evolução Técnica
+## 📌 Status do Projeto & Evolução Contínua
 
-Este projeto representa marcos significativos da minha maturidade como desenvolvedor:
-
-- **Domínio da Stack Nativa Moderna**: Substituição do modelo tradicional de Views (XML) e Fragments por **100% Jetpack Compose**, **Navigation 3** com suporte a **Kotlinx Serialization** e estado reativo com **Coroutines & Flow**.
-- **Pensamento Modular & Escalabilidade**: Organização do código em 7 subprojetos Gradle (`:app`, `:appCore:data`, `:appCore:domain`, `:appCore:di`, `:appCore:presentation`, `:localData`), garantindo isolamento de responsabilidades, reuso de código e build incremental rápido.
-- **Aplicações dos Princípios S.O.L.I.D.**: Busca constante pelo desacoplamento de classes, inversão de controle via Koin DI e responsabilidade única em componentes de UI e lógica de negócios.
-- **Cultura de Qualidade & Testabilidade**: Integração de **Detekt** e **Ktlint** para análise estática de código, acompanhada de testes unitários (**JUnit4 + MockK**) e testes de interface no Compose (**Compose Test Rule**).
+> 🛠️ **Em Desenvolvimento Ativo:** Este repositório reflete o aprimoramento arquitetural diário. Funcionalidades, resiliência de rede, persistência local, broadcast receivers de sistema e testes unitários/instrumentados são continuamente aprimorados.
 
 ---
 
-## 🏗️ Arquitetura Modular do Projeto
+## 🌟 Destaques de Arquitetura & Engenharia
 
-O projeto é estruturado em subprojetos Gradle fortemente desacoplados:
+- **Stack Nativa 100% Moderna**: Desenvolvido integralmente com **Jetpack Compose**, **Material 3 Design System**, **Navigation 3** (rotas fortemente tipadas com `kotlinx.serialization`) e gerenciamento de estado reativo com **Kotlin Coroutines & Flow**.
+- **Arquitetura em 7 Módulos Gradle**: Separação rigorosa de responsabilidades entre 7 subprojetos (`:app`, `:appCore`, `:appCore:data`, `:appCore:domain`, `:appCore:di`, `:appCore:presentation`, `:appCore:platform`), otimizando tempo de compilação, isolamento e reuso de código.
+- **Arquitetura Hexagon MVI Proprietária**: Gerenciamento de estado na ViewModel em duas vias reativas distintas: **Estado de Dados de Negócio** (`HexagonData`) e **Estado de Renderização Visual** (`HexagonUIData`), orquestrados por eventos imutáveis `HexagonAction`.
+- **Componentização Modular por Seções (Section Pattern)**: Decomposição de telas em 4 papéis desacoplados: `HexagonSection`, `HexagonSectionView`, `HexagonSectionMapper` e `HexagonSectionRender`.
+- **Camadas de Rede e Dados Resilientes**: Cliente HTTP `HexagonRetrofit` com invólucro `RemoteSource`, tratamento de exceções HTTP tipadas (`NotFoundException`, `ServerException`, etc.), interceptores customizados do OkHttp e persistência local com **Room 2.8.5** SQLite processado via **KSP 2.3.6**.
+- **Integração com Hardware & Sistema Operacional**: Monitoramento nativo do status da bateria via broadcast receivers, canais dinâmicos de notificação do sistema, listeners de conectividade em tempo real e suporte a permissões em runtime no Android 13+ (`POST_NOTIFICATIONS`).
+- **Garantia de Qualidade Automatizada**: Padronização e análise estática rigorosa com **Detekt** e **Ktlint**, suportada por suíte de testes unitários (**JUnit4 + MockK**) e testes de UI no Compose (**Compose Test Rule**).
+
+---
+
+## 🏗️ Arquitetura Multi-Módulo do Projeto
+
+O código é dividido em 7 módulos Gradle desacoplados:
 
 ```
 HexagonApp/
- ├── 📱 app/                      # Camada de Aplicação (Features, UI & Entry Point)
- ├── 🧩 appCore/                  # Framework de Infraestrutura & Reuso (Agregador)
- │    ├── 🌐 data/               # Rede, Retrofit, Interceptors, Broadcast Receivers, Monitores
- │    ├── 🎯 domain/             # Casos de Uso (UseCases), Interfaces & Regras de Negócio Puras
- │    ├── 💉 di/                 # Registro Centralizado de Injeção de Dependências (Koin)
- │    └── 🎨 presentation/       # Componentes Base de UI, Navigation 3, Theme & ViewModels Base
- └── 💾 localData/                # Camada de Persistência Local (Room Database, DAOs & Sources)
+ ├── 📱 app/                      # Ponto de Entrada da Aplicação e Módulos de Feature
+ └── 🧩 appCore/                  # Framework Compartilhado e Core de Infraestrutura
+      ├── 🌐 data/               # Banco de Dados Room, Cliente Retrofit, Interceptores, Monitores de Rede e Fontes de Dados
+      ├── 🎯 domain/             # Entidades Puras de Domínio, Contratos de Repositórios e UseCases
+      ├── 💉 di/                 # Escopos do Koin e Resolução Dinâmica de Módulos de DI
+      ├── 🎨 presentation/       # Base ViewModel Hexagon MVI, Arquitetura de Seções, Tema & Navigation 3
+      └── ⚡ platform/           # Integrações de Sistema Android (Receiver de Bateria, Notificações, Permissões)
 ```
 
-### 🔍 Detalhamento das Camadas
+### 🔍 Análise Detalhada dos Módulos
 
-#### `📱 :app` (Aplicação & Features)
-- **Features Modularizadas em Presentation**:
-  - `actives`: Listagem reativa e remoção de perfis ativos.
-  - `inactives`: Gerenciamento de perfis inativos.
-  - `form`: Formulário completo com foto de perfil, validações dinâmicas de CPF/Data, DatePicker e diálogos de confirmação.
-  - `devProfile`: Integração remota com a API REST do GitHub para busca e exibição interativa do perfil do desenvolvedor e repositórios.
-  - `main`: Container e orquestrador principal de Dark Mode, conectividade, nível de bateria e navegação.
+#### `📱 :app` (Camada de Aplicação & Features)
+- **Features**:
+  - `actives`: Listagem reativa, filtragem e remoção de perfis ativos.
+  - `inactives`: Gerenciamento e restauração de perfis inativos.
+  - `form`: Formulário completo de criação/edição de perfil com foto de perfil, DatePicker, formatação/validação de CPF e diálogos de confirmação.
+  - `devProfile`: Integração remota com a API REST do GitHub para busca de desenvolvedores e repositórios com shimmers customizados, telas de erro e bottom sheet de compartilhamento.
+  - `main`: Container raiz que orquestra o estado global do Tema Escuro/Claro, banner de conectividade, indicador de bateria e navegação por barra inferior.
+- **Ponto de Entrada**: [HexagonAppApplication.kt](app/src/main/java/br/com/leonardo/hexagonapp/HexagonAppApplication.kt) e [MainActivity.kt](app/src/main/java/br/com/leonardo/hexagonapp/ui/screens/main/presentation/MainActivity.kt).
 
-#### `🧩 :appCore` (Framework Core de Infraestrutura)
-- **`:appCore:domain`**: Contratos e abstrações dos Use Cases (ex: `BatteryMonitorUseCase`, `NotificationUseCase`, `CheckNotificationPermissionUseCase`).
-- **`:appCore:data`**:
-  - **Rede Resiliente**: Cliente `HexagonRetrofit` com `RemoteSource` para parsing seguro e interceptores dedicados (`LoggingInterceptor`, `ErrorInterceptor`, `NetworkStatusInterceptor`). Mapeamento tipado de erros HTTP (`NotFoundException`, `ForbiddenException`, `ServerException`).
-  - **Monitores do Sistema**: Receivers assíncronos de nivel de bateria (`BatteryMonitorUseCase`) e callback em tempo real de estado de rede via `NetworkMonitor`.
-  - **Notificações**: Configuração dinâmica de canais de notificação para Android 8.0+.
-- **`:appCore:presentation`**:
-  - **Arquitetura Base**: Contêineres de ViewModel (`HexagonViewModel`, `HexagonData`, `HexagonUIData`, `HexagonState`, `HexagonUIState`).
-  - **Navegação 3**: Gerenciamento de rotas e backstack desacoplado via `HexagonScreenInnerNavigator`.
-  - **Componentização por Seções**: Separação de componentes visuais em 4 papéis claros (`HexagonSection`, `HexagonSectionView`, `HexagonSectionMapper`, `HexagonSectionRender`).
-- **`:appCore:di`**: Configurações centrais do ecossistema Koin.
+#### `🎯 :appCore:domain` (Camada de Domínio)
+- **Entidades Puras**: `PersonalProfile`, `Settings`.
+- **Contratos**: `PersonalProfileRepository`, `SettingsRepository`, `AndroidNotificationsPermissionChecker`.
+- **Casos de Uso**: `GetActivesProfilesUseCase`, `InsertProfileUseCase`, `BatteryMonitorUseCase`, `NotificationUseCase`, `CheckNotificationPermissionUseCase`, `DeleteProfileUseCase`, `UpdateProfileUseCase`, `SearchSettingsUseCase`, `UpdateSettingsUseCase`.
 
-#### `💾 :localData` (Persistência com Room)
-- **Banco de Dados**: Configuração do `AppDatabase` com **Room + KSP**.
-- **Entidades e DAOs**: Tabela `PersonalProfile` e `Settings`, abstraídas por DataSources e Repositórios locais.
+#### `🌐 :appCore:data` (Camada de Dados)
+- **Banco de Dados Local (Room + KSP)**: `AppDatabase`, DAOs (`PersonalProfileDao`, `SettingsDAO`), entidades do Room (`PersonalProfileEntity`, `SettingsEntity`), `PersonalProfileLocalSource`, `SettingsLocalSource` e implementações dos Repositórios.
+- **Comunicação Remota**: `HexagonRetrofit`, invólucro `RemoteSource`, interceptores do OkHttp (`LoggingInterceptor`, `ErrorInterceptor`, `NetworkStatusInterceptor`) e hierarquia de exceções de rede tipadas.
+- **Monitor de Rede**: Acompanhamento do status de conectividade em tempo real via `NetworkMonitor` e `ConnectivityManager`.
+
+#### `💉 :appCore:di` (Framework de Injeção de Dependência)
+- Contrato abstrato de módulos Koin (`HexagonLibrary`) e funções utilitárias de ciclo de vida (`loadLibrary`, `unloadLibrary`) para carregamento de módulos por tela.
+
+#### `🎨 :appCore:presentation` (Infraestrutura de Apresentação & UI Base)
+- **Base Hexagon MVI**: `HexagonViewModel`, `HexagonData`, `HexagonState`, `HexagonUIData`, `HexagonUIState`, `HexagonAction`.
+- **Arquitetura por Seções**: Componentes do framework (`HexagonSection`, `HexagonSectionView`, `HexagonSectionMapper`, `HexagonSectionRender`) para construção modular de telas.
+- **Motor Navigation 3**: `HexagonScreenInnerNavigator`, `ScreenNavigator`, `HexagonAppNavHost` e rotas serializadas.
+- **Tema & Scaffolds**: Tema Material 3 (`HexagonAppTheme`), configuração nativa de Splash Screen, layouts base e estrutura genérica de composables.
+
+#### `⚡ :appCore:platform` (Camada de Plataforma & Sistema OS)
+- **Bateria**: `BatteryStatusBroadcastReceiver`, `BatteryMonitorUseCaseImpl`.
+- **Notificações**: `CreateNotificationChannel`, `NotificationUseCaseImpl`.
+- **Permissões**: `AndroidNotificationsPermissionCheckerImpl`, `CheckNotificationPermissionUseCaseImpl`.
 
 ---
 
-## 🏛️ Padrão de Arquitetura de Apresentação (Hexagon MVI)
+## 🏛️ Arquitetura de Apresentação (Hexagon MVI & Section Pattern)
 
-O fluxo de dados da camada de apresentação segue o padrão de **Unidirectional Data Flow (UDF)**:
+A camada de apresentação segue estritamente o padrão de **Fluxo de Dados Unidirecional (UDF)**:
 
 ```mermaid
 graph TD
-    UI[Compose UI / Tela] -->|emite HexagonAction| VM[HexagonViewModel]
-    VM -->|Regras de Negócio| DataState[HexagonData / HexagonState]
-    VM -->|Estados de Renderização| UIDataState[HexagonUIData / HexagonUIState]
-    DataState -->|StateFlow| UI
-    UIDataState -->|StateFlow| UI
+    UserAction[Evento do Usuário / Ação de UI] -->|emite HexagonAction| VM[HexagonViewModel]
+    VM -->|Processamento de Negócio| DataState[HexagonData / HexagonState]
+    VM -->|Lógica de Renderização| UIDataState[HexagonUIData / HexagonUIState]
+    DataState -->|StateFlow / collectAsStateWithLifecycle| Screen[HexagonScreen]
+    UIDataState -->|StateFlow / collectAsStateWithLifecycle| Screen
+    Screen -->|SectionMapper| Render[Objeto de Renderização Render]
+    Render -->|Passa para| View[HexagonSectionView]
 ```
 
-1. **`HexagonAction`**: Eventos imutáveis disparados pelas interações do usuário.
-2. **`HexagonViewModel`**: Processa a intenção do usuário e gerencia a atualização de dois fluxos concorrentes:
-   - **`HexagonData`**: Estado dos dados de negócio.
-   - **`HexagonUIData`**: Estado de renderização da UI (Loading, Shimmer, Diálogos, Erros, Dark Theme).
-3. **Seções Modulares (Section Pattern)**: Cada tela é decomposta em componentes isolados (ex: `UserSection`, `RepositoriesSection`, `FormSection`), facilitando manutenção e testes de visualização.
+### 🧩 Os 4 Pilares da Arquitetura por Seções
+
+As telas são subdivididas em **Seções** independentes para evitar arquivos Composables monolíticos:
+
+1. **`HexagonSection`**: Orquestrador estrutural que conecta o estado de dados e o estado visual da UI.
+2. **`HexagonSectionView`**: Componente Composable puro que recebe o DTO de renderização imutável e dispara ações.
+3. **`HexagonSectionMapper`**: Lógica pura de mapeamento que converte modelos de estado em objetos visuais.
+4. **`HexagonSectionRender`**: Objeto de transporte de dados (DTO) contendo as propriedades prontas para exibição.
 
 ---
 
-## 🛠️ Conceitos Android & Competências Demonstradas
+## 🛠️ Stack Tecnológica & Versões
 
-- **Jetpack Compose & Material Design 3**: UI moderna declarativa, componentes adaptativos (`androidx.compose.material3.adaptive`) e troca dinâmica de temas (Dark/Light Mode).
-- **Jetpack Navigation 3**: Navegação moderna fortemente tipada com `kotlinx.serialization`.
-- **Programação Reativa**: **Kotlin Coroutines & Flow** (`StateFlow`, `collectAsStateWithLifecycle`) para consumo seguro no ciclo de vida Android.
-- **Injeção de Dependências**: **Koin** com escopos específicos por Activity/Screen (`KoinScopeComponent`).
-- **Persistência de Dados**: **Room Database** assíncrono com suporte a Coroutines e processamento via **KSP**.
-- **Integração REST & Tratamento de Erros**: **Retrofit 2 + OkHttp 3**, serialização Gson, interceptores de requisição/resposta e exceções HTTP tipadas.
-- **Integração com Hardware & Sistema Operacional**:
-  - **Broadcast Receivers**: Monitoramento de nível de bateria em tempo real (`ACTION_BATTERY_LOW`, `ACTION_BATTERY_OKAY`).
-  - **Network Capabilities**: Monitor de status de internet via `ConnectivityManager`.
-  - **Notificações**: Gestão de canais e emissão de alertas do sistema.
-  - **Permissões em Runtime**: Fluxo seguro de solicitação da permissão de notificação (`POST_NOTIFICATIONS`) no Android 13+.
-  - **Splash Screen API**: Integração nativa com `core-splashscreen`.
+Todas as versões são gerenciadas centralmente no arquivo [`appcoreLibs.versions.toml`](appCore/gradle/appcoreLibs.versions.toml):
 
----
-
-## 📚 Bibliotecas e Stack Tecnológica
-
-| Categoria | Tecnologia / Library | Versão | Aplicação no Projeto |
+| Categoria | Tecnologia / Library | Versão | Descrição |
 | :--- | :--- | :--- | :--- |
-| **Linguagem / Core** | `Kotlin` | `2.4.21` | Base do desenvolvimento nativo Android |
-| **Build System** | `AGP` / `Gradle` | `9.4.1` | Gerenciamento e compilação do projeto multi-módulo |
-| **UI Framework** | `Jetpack Compose BOM` | `2026.09.00` | Construção de interfaces declarativas |
-| **Design System** | `Material Design 3` | `1.4.0` | Componentes de UI padronizados |
-| **Layout Adaptativo**| `androidx.compose.material3.adaptive` | `1.3.0` | Adaptação para múltiplos formatos de tela |
-| **Navegação** | `Jetpack Navigation 3` | `1.2.0` | Gerenciamento moderno de rotas tipadas |
-| **DI** | `Koin` | `4.2.2` | Injeção de dependências em todo o app |
-| **Persistência** | `Room` | `2.8.5` | Banco de dados local SQLite |
-| **Processador** | `KSP` | `2.3.6` | Kotlin Symbol Processing para Room e Koin |
-| **HTTP Client** | `Retrofit` / `OkHttp` | `3.0.0` / `5.5.1` | Comunicação com APIs REST e interceptores |
-| **Carregamento de Imagens** | `Coil 3` | `3.6.3` | Renderização assíncrona de imagens em Compose |
-| **Animações** | `Lottie Compose` | `6.7.1` | Animações vetoriais em Compose |
-| **Utilidades** | `ZXing` | `3.5.4` | Gerador de QR Code |
-| **Testes** | `JUnit4`, `MockK`, `Koin Test` | Recentes | Testes unitários e de integração de ViewModel/Repository |
-| **Qualidade de Código** | `KtLint` / `Detekt` | `14.2.0` / `2.0.0` | Padronização de código e análise estática |
+| **Linguagem** | `Kotlin` | `2.4.21` | Linguagem base do desenvolvimento nativo |
+| **Build System** | `AGP` / `Gradle` | `9.4.1` | Plugin Gradle para compilação multi-módulo |
+| **UI Framework** | `Jetpack Compose BOM` | `2026.09.00` | Toolkit declarativo de interface de usuário |
+| **Design System** | `Material Design 3` | `1.4.0` | Componentes e estilos Material 3 |
+| **UI Adaptativa** | `androidx.compose.material3.adaptive` | `1.3.0` | Suporte a dispositivos dobráveis e telas divididas |
+| **Navegação** | `Jetpack Navigation 3` | `1.2.2` | Navegação fortemente tipada (`kotlinx.serialization`) |
+| **Injeção de Dependência** | `Koin` | `4.2.2` | Injeção de dependências com gestão de escopo |
+| **Banco de Dados Local** | `Room` | `2.8.5` | Mapeamento SQLite com KSP |
+| **Processador de Anotação**| `KSP` | `2.3.6` | Motor de processamento Kotlin Symbol Processing |
+| **Cliente HTTP** | `Retrofit` / `OkHttp` | `3.0.0` / `5.5.1` | Comunicação REST & interceptores |
+| **Carregamento de Imagem** | `Coil 3` | `3.6.3` | Renderização assíncrona de imagem no Compose |
+| **Animações** | `Lottie Compose` | `6.7.1` | Animações vetoriais |
+| **Qualidade de Código** | `KtLint` / `Detekt` | `15.0.1` / `2.0.0-alpha.6` | Análise estática e formatação de código |
+| **Testes** | `JUnit4` / `MockK` | `4.13.2` / `1.14.13` | Framework de testes unitários e mocks |
 
 ---
 
-## 🧪 Qualidade de Código & Testes
+## 🧪 Testes & Análise Estática
 
-A busca por confiabilidade é refletida na estrutura de testes e ferramentas de análise estática:
-
-- **Testes Unitários (`app/src/test`)**: Testes de Repositórios, Fontes de Dados Remotas, Mappers e Use Cases utilizando `MockK` e `CoroutinesTest`.
-- **Testes de Instrumentação (`app/src/androidTest`)**: Testes de UI e navegação com Compose Test Rule ([FormScreenTest.kt](app/src/androidTest/java/br/com/leonardo/hexagonapp/ui/FormScreenTest.kt) e [NavigationTest.kt](app/src/androidTest/java/br/com/leonardo/hexagonapp/ui/NavigationTest.kt)).
-- **Análise Estática**: Padronização de código contínua com **Detekt** e **Ktlint**.
-
----
-
-## 📈 Próximos Passos & Visão Crítica de Arquitetura
-
-Como parte da minha visão autocrítica de engenharia de software, mapeei os seguintes pontos de refatoração para as próximas fases do projeto:
-
-1. 🎯 **Refinamento do Módulo `:localData`**: Isolar totalmente as entidades do Room (`@Entity`) dos modelos de domínio, criando um mapeamento estrito entre `Entity` ↔ `DomainModel`.
-2. 🎯 **Desacoplamento de UseCases**: Garantir que todos os UseCases puros estejam alocados exclusivamente na camada de Domínio (`:appCore:domain`), mantendo o princípio de Clean Architecture impecável.
-3. 🎯 **Consolidação de Estado MVI**: Evoluir o contêiner de ViewModel para uma representação de estado imutável unificada via Sealed Interfaces no Compose.
-4. 🎯 **Ampliação de Cobertura de Testes**: Expandir a suíte de testes automatizados para cobrir 100% das regras de negócio dos ViewModels.
+- **Testes Unitários (`app/src/test` e nos módulos)**: Cobertura de Remote Sources, Mappers, Repositories e ViewModels.
+- **Testes de Instrumentação (`app/src/androidTest`)**: Testes de UI integrados para formulários e fluxo de navegação ([FormScreenTest.kt](app/src/androidTest/java/br/com/leonardo/hexagonapp/ui/FormScreenTest.kt), [NavigationTest.kt](app/src/androidTest/java/br/com/leonardo/hexagonapp/ui/NavigationTest.kt)).
+- **Regras de Análise Estática**: Configuração integrada em scripts Gradle executando **Detekt** e **KtLint**.
 
 ---
 
@@ -320,20 +298,20 @@ Como parte da minha visão autocrítica de engenharia de software, mapeei os seg
 
 ### Pré-requisitos
 - **Android Studio** Ladybug (2024.2.1) ou superior.
-- **JDK**: Java 17 ou Java 21 configurado no IDE.
+- **JDK**: Java 17 ou Java 21.
 - **SDK Android**: `compileSdk = 37`, `minSdk = 28`, `targetSdk = 35`.
 
-### Passos
-1. Clone este repositório:
+### Passo a Passo
+1. Clone o repositório:
    ```bash
    git clone https://github.com/seu-usuario/HexagonApp.git
    ```
 2. Abra o projeto no **Android Studio**.
-3. Aguarde a sincronização do Gradle (**Gradle Sync**).
-4. Execute o módulo `:app` em um dispositivo físico ou emulador com Android 9.0 (API 28) ou superior.
+3. Aguarde o término do **Gradle Sync**.
+4. Selecione a configuração `:app` e execute em um dispositivo ou emulador (API 28+).
 
 ---
 
 ## 📄 Licença e Considerações
 
-Projeto desenvolvido com fins de estudo, aprimoramento técnico e demonstração de engenharia Android nativa. Sinta-se à vontade para explorar o código!
+Projeto desenvolvido com fins de estudo, aprimoramento técnico de nível sênior e demonstração de engenharia Android nativa.
