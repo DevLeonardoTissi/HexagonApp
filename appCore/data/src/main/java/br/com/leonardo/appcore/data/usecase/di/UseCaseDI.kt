@@ -8,13 +8,7 @@ import br.com.leonardo.appcore.data.local.usecase.impl.InsertProfileUseCaseImpl
 import br.com.leonardo.appcore.data.local.usecase.impl.SearchSettingsUseCaseImpl
 import br.com.leonardo.appcore.data.local.usecase.impl.UpdateProfileUseCaseImpl
 import br.com.leonardo.appcore.data.local.usecase.impl.UpdateSettingsUseCaseImpl
-import br.com.leonardo.appcore.data.platform.battery.usecase.impl.BatteryMonitorUseCaseImpl
-import br.com.leonardo.appcore.data.platform.notification.usecase.impl.NotificationUseCaseImpl
-import br.com.leonardo.appcore.data.platform.permission.usecase.impl.CheckNotificationPermissionUseCaseImpl
 import br.com.leonardo.appcore.di.module.HexagonLibrary
-import br.com.leonardo.appcore.domain.usecase.battery.BatteryMonitorUseCase
-import br.com.leonardo.appcore.domain.usecase.notification.NotificationUseCase
-import br.com.leonardo.appcore.domain.usecase.permission.CheckNotificationPermissionUseCase
 import br.com.leonardo.appcore.domain.usecase.profile.DeleteProfileUseCase
 import br.com.leonardo.appcore.domain.usecase.profile.GetActivesProfilesUseCase
 import br.com.leonardo.appcore.domain.usecase.profile.GetInactivesProfilesUseCase
@@ -39,9 +33,6 @@ class UseCaseDI : HexagonLibrary {
      */
     override fun getModules(): Module =
         module {
-            singleOf(::NotificationUseCaseImpl) { bind<NotificationUseCase>() }
-            singleOf(::CheckNotificationPermissionUseCaseImpl) { bind<CheckNotificationPermissionUseCase>() }
-            singleOf(::BatteryMonitorUseCaseImpl) { bind<BatteryMonitorUseCase>() }
             singleOf(::DeleteProfileUseCaseImpl) { bind<DeleteProfileUseCase>() }
             singleOf(::GetActivesProfilesUseCaseImpl) { bind<GetActivesProfilesUseCase>() }
             singleOf(::GetInactivesProfilesUseCaseImpl) { bind<GetInactivesProfilesUseCase>() }

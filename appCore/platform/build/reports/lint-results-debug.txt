@@ -1,0 +1,15 @@
+C:\Users\leona\Downloads\projetos leonardo\HexagonApp\appCore\platform\src\main\java\br\com\leonardo\appcore\platform\notification\CreateNotificationChannel.kt:24: Warning: Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. R.foo.bar) than by name (e.g. getIdentifier("bar", "foo", null)). [DiscouragedApi]
+        val nameRes = context.resources.getIdentifier("channel_name", "string", context.packageName)
+                                        ~~~~~~~~~~~~~
+C:\Users\leona\Downloads\projetos leonardo\HexagonApp\appCore\platform\src\main\java\br\com\leonardo\appcore\platform\notification\CreateNotificationChannel.kt:25: Warning: Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. R.foo.bar) than by name (e.g. getIdentifier("bar", "foo", null)). [DiscouragedApi]
+        val descRes = context.resources.getIdentifier("channel_description", "string", context.packageName)
+                                        ~~~~~~~~~~~~~
+C:\Users\leona\Downloads\projetos leonardo\HexagonApp\appCore\platform\src\main\java\br\com\leonardo\appcore\platform\notification\usecase\impl\NotificationUseCaseImpl.kt:128: Warning: Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. R.foo.bar) than by name (e.g. getIdentifier("bar", "foo", null)). [DiscouragedApi]
+        val iconColorId = context.resources.getIdentifier("notificationIconColor", "color", context.packageName)
+                                            ~~~~~~~~~~~~~
+
+   Explanation for issues of type "DiscouragedApi":
+   Discouraged APIs are allowed and are not deprecated, but they may be unfit
+   for common use (e.g. due to slow performance or subtle behavior).
+
+0 errors, 3 warnings

@@ -10,6 +10,7 @@ dependencies {
     api project(":appCore:domain")
     api project(":appCore:di")
     api project(":appCore:presentation")
+    api project(":appCore:platform")
 
     // Koin
     implementation appCoreLibs.koin.androidx.compose

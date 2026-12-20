@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 9.4.1" type="incidents">
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`).">
+        <location
+            file="${:appCore:platform*debug*MAIN*sourceProvider*0*javaDir*0}/br/com/leonardo/appcore/platform/notification/CreateNotificationChannel.kt"
+            line="24"
+            column="41"
+            startOffset="805"
+            endLine="24"
+            endColumn="54"
+            endOffset="818"/>
+    </incident>
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`).">
+        <location
+            file="${:appCore:platform*debug*MAIN*sourceProvider*0*javaDir*0}/br/com/leonardo/appcore/platform/notification/CreateNotificationChannel.kt"
+            line="25"
+            column="41"
+            startOffset="906"
+            endLine="25"
+            endColumn="54"
+            endOffset="919"/>
+    </incident>
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`).">
+        <location
+            file="${:appCore:platform*debug*MAIN*sourceProvider*0*javaDir*0}/br/com/leonardo/appcore/platform/notification/usecase/impl/NotificationUseCaseImpl.kt"
+            line="128"
+            column="45"
+            startOffset="4111"
+            endLine="128"
+            endColumn="58"
+            endOffset="4124"/>
+    </incident>
+
+</incidents>

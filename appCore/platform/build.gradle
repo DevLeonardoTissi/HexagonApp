@@ -1,0 +1,18 @@
+apply from: rootProject.file("appCore/gradleConfig/core-submodule.gradle")
+apply from: rootProject.file("appCore/gradleConfig/core-publish.gradle")
+
+android {
+    namespace 'br.com.leonardo.appcore.platform'
+}
+
+dependencies {
+    implementation project(":appCore:di")
+    implementation project(":appCore:domain")
+
+    // Koin
+    implementation appCoreLibs.koin.androidx.compose
+
+    // Coil
+    implementation appCoreLibs.coil3.coil.compose
+    implementation appCoreLibs.coil.network.okhttp
+}
