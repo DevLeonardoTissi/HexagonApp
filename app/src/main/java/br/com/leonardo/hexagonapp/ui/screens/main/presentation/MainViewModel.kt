@@ -3,11 +3,11 @@ package br.com.leonardo.hexagonapp.ui.screens.main.presentation
 import androidx.lifecycle.viewModelScope
 import br.com.leonardo.appcore.data.network.utils.networkMonitor.NetworkMonitor
 import br.com.leonardo.appcore.domain.model.Settings
-import br.com.leonardo.appcore.domain.usecase.BatteryMonitorUseCase
-import br.com.leonardo.appcore.domain.usecase.CheckNotificationPermissionUseCase
-import br.com.leonardo.appcore.domain.usecase.NotificationUseCase
-import br.com.leonardo.appcore.domain.usecase.SearchSettingsUseCase
-import br.com.leonardo.appcore.domain.usecase.UpdateSettingsUseCase
+import br.com.leonardo.appcore.domain.usecase.battery.BatteryMonitorUseCase
+import br.com.leonardo.appcore.domain.usecase.notification.NotificationUseCase
+import br.com.leonardo.appcore.domain.usecase.permission.CheckNotificationPermissionUseCase
+import br.com.leonardo.appcore.domain.usecase.settings.SearchSettingsUseCase
+import br.com.leonardo.appcore.domain.usecase.settings.UpdateSettingsUseCase
 import br.com.leonardo.appcore.presentation.action.HexagonAction
 import br.com.leonardo.appcore.presentation.viewmodel.HexagonViewModel
 import br.com.leonardo.hexagonapp.R

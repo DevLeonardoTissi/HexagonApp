@@ -1,7 +1,7 @@
 package br.com.leonardo.hexagonapp
 
 import android.app.Application
-import br.com.leonardo.appcore.data.notification.CreateNotificationChannel
+import br.com.leonardo.appcore.data.platform.notification.CreateNotificationChannel
 import br.com.leonardo.hexagonapp.extensions.startKoinModules
 import org.koin.android.ext.android.inject
 

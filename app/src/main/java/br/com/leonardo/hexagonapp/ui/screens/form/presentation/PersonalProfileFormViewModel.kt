@@ -1,7 +1,7 @@
 package br.com.leonardo.hexagonapp.ui.screens.form.presentation
 
-import br.com.leonardo.appcore.domain.usecase.GetProfileByIdUseCase
-import br.com.leonardo.appcore.domain.usecase.InsertProfileUseCase
+import br.com.leonardo.appcore.domain.usecase.profile.GetProfileByIdUseCase
+import br.com.leonardo.appcore.domain.usecase.profile.InsertProfileUseCase
 import br.com.leonardo.appcore.presentation.action.HexagonAction
 import br.com.leonardo.appcore.presentation.action.HexagonNavigationAction
 import br.com.leonardo.appcore.presentation.viewmodel.HexagonViewModel

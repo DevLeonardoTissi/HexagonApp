@@ -2,8 +2,8 @@ package br.com.leonardo.appcore.data.di
 
 import br.com.leonardo.appcore.data.local.di.LocalDataDI
 import br.com.leonardo.appcore.data.network.di.NetworkDI
-import br.com.leonardo.appcore.data.notification.di.NotificationDI
-import br.com.leonardo.appcore.data.permission.di.PermissionDI
+import br.com.leonardo.appcore.data.platform.notification.di.NotificationDI
+import br.com.leonardo.appcore.data.platform.permission.di.PermissionDI
 import br.com.leonardo.appcore.data.usecase.di.UseCaseDI
 import br.com.leonardo.appcore.di.module.HexagonLibrary
 import org.koin.core.module.Module

@@ -2,9 +2,9 @@ package br.com.leonardo.hexagonapp.ui.screens.inactives.presentation
 
 import androidx.lifecycle.viewModelScope
 import br.com.leonardo.appcore.domain.model.PersonalProfile
-import br.com.leonardo.appcore.domain.usecase.DeleteProfileUseCase
-import br.com.leonardo.appcore.domain.usecase.GetInactivesProfilesUseCase
-import br.com.leonardo.appcore.domain.usecase.UpdateProfileUseCase
+import br.com.leonardo.appcore.domain.usecase.profile.DeleteProfileUseCase
+import br.com.leonardo.appcore.domain.usecase.profile.GetInactivesProfilesUseCase
+import br.com.leonardo.appcore.domain.usecase.profile.UpdateProfileUseCase
 import br.com.leonardo.appcore.presentation.action.HexagonAction
 import br.com.leonardo.appcore.presentation.action.HexagonNavigationAction
 import br.com.leonardo.appcore.presentation.viewmodel.HexagonViewModel
