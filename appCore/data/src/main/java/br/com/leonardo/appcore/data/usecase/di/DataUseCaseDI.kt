@@ -25,7 +25,7 @@ import org.koin.dsl.module
 /**
  * Dependency Injection Module for global appCore use cases.
  */
-class UseCaseDI : HexagonLibrary {
+class DataUseCaseDI : HexagonLibrary {
     /**
      * Returns the Koin module registering appCore use case implementations.
      *

@@ -2,7 +2,7 @@ package br.com.leonardo.appcore.data.di
 
 import br.com.leonardo.appcore.data.local.di.LocalDataDI
 import br.com.leonardo.appcore.data.network.di.NetworkDI
-import br.com.leonardo.appcore.data.usecase.di.UseCaseDI
+import br.com.leonardo.appcore.data.usecase.di.DataUseCaseDI
 import br.com.leonardo.appcore.di.module.HexagonLibrary
 import org.koin.core.module.Module
 import org.koin.dsl.module
@@ -13,7 +13,7 @@ import org.koin.dsl.module
  */
 class DataDiLibrary : HexagonLibrary {
     private val networkModules = NetworkDI()
-    private val useCaseModules = UseCaseDI()
+    private val useCaseModules = DataUseCaseDI()
     private val localDataModules = LocalDataDI()
 
     /**
