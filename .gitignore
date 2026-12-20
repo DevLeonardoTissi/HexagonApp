@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+**/build/
+**/build/kotlin/
+appCore/platform/build/
+appCore/platform/build/kotlin/
+.kotlin/

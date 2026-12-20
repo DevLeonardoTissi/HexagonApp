@@ -16,7 +16,7 @@ fun Long.toBrazilianDateFormat(pattern: String = "EEEE (dd/MM/yyyy)"): String {
     val formatter =
         SimpleDateFormat(
             pattern,
-            Locale("pt", "BR"),
+            Locale.forLanguageTag("pt-BR"),
         ).apply {
             timeZone = TimeZone.getTimeZone("GMT")
         }
@@ -34,7 +34,7 @@ fun Long.toDateFormat(pattern: String = "dd/MM/yyyy"): String {
     val formatter =
         SimpleDateFormat(
             pattern,
-            Locale("pt", "BR"),
+            Locale.forLanguageTag("pt-BR"),
         ).apply {
             timeZone = TimeZone.getTimeZone("GMT")
         }
