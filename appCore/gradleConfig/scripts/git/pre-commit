@@ -10,7 +10,7 @@ echo "***********************"
 echo "Running Detekt"
 echo "***********************"
 
-./gradlew detektDebug --continue
+./gradlew detekt --continue
 DETEKT_RESULT=$?
 
 echo "***********************"

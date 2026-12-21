@@ -1,20 +1,30 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Files for the ART/DALVIK Virtual Machine
+*.dex
+
+# Java class files
+*.class
+
+# Generated build files and reports
+build/
+**/build/
+**/build/kotlin/
+**/reports/
+reports/
+
+# Android Studio / IntelliJ IDEA
+.idea/
 *.iml
 .gradle
 /local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+local.properties
 .DS_Store
-/build
 /captures
 .externalNativeBuild
 .cxx
-local.properties
-**/build/
-**/build/kotlin/
-appCore/platform/build/
-appCore/platform/build/kotlin/
 .kotlin/
